@@ -1,0 +1,51 @@
+@using biblio_asp_dz.ViewModels
+@model BookEditViewModel
+
+@{
+    ViewData["Title"] = Model.Id > 0 ? "Редактировать книгу" : "Добавить книгу";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>@ViewData["Title"]</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Add" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Название книги</label>
+                    <input asp-for="Title" class="form-control" placeholder="Война и Мир" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Author" class="form-label">Автор (три слова)</label>
+                    <input asp-for="Author" class="form-control" placeholder="Лев Николаевич Толстой" />
+                    <span asp-validation-for="Author" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastIssueDate" class="form-label">Дата последней выдачи</label>
+                    <input asp-for="LastIssueDate" type="date" class="form-control" />
+                    <span asp-validation-for="LastIssueDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReaderName" class="form-label">ФИО читателя</label>
+                    <input asp-for="ReaderName" class="form-control" placeholder="Иванов Иван Иванович" />
+                </div>
+
+                <button type="submit" class="btn btn-success"> Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
